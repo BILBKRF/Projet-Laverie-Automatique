@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tableau de Bord des Opérations - Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#a855f7", // Purple accent based on the image
+                        secondary: "#d946ef", // Pinker accent
+                        "primary-dark": "#7e22ce",
+                        "accent-blue": "#0ea5e9", // For the logo/tech feel
+                        "brand-navy": "#0f1c4e", // Dark navy from logo text
+                        "background-light": "#f3f4f6",
+                        "background-dark": "#0f0f11", // Very dark background like the image
+                        "surface-dark": "#18181b",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        display: ["Outfit", "sans-serif"],
+                        body: ["Outfit", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                        xl: "1rem",
+                        "2xl": "1.5rem",
+                    },
+                    backgroundImage: {
+                       'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52525b; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 transition-colors duration-300 antialiased min-h-screen flex overflow-hidden selection:bg-primary selection:text-white dark">
+<aside class="w-64 bg-surface-light dark:bg-surface-dark border-r border-gray-200 dark:border-gray-800 flex-shrink-0 flex flex-col h-screen hidden lg:flex z-20 shadow-xl">
+<div class="h-24 flex items-center px-6 border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center gap-3 w-full group">
+<div class="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 8L8 40H40L24 8Z" stroke="url(#logo_gradient)" stroke-linejoin="round" stroke-width="3"></path>
+<line stroke="url(#logo_gradient)" stroke-linecap="round" stroke-width="2" x1="24" x2="24" y1="8" y2="28"></line>
+<line stroke="url(#logo_gradient)" stroke-linecap="round" stroke-width="2" x1="8" x2="24" y1="40" y2="28"></line>
+<line stroke="url(#logo_gradient)" stroke-linecap="round" stroke-width="2" x1="40" x2="24" y1="40" y2="28"></line>
+<circle cx="24" cy="8" fill="#a855f7" r="4"></circle>
+<circle cx="8" cy="40" fill="#d946ef" r="4"></circle>
+<circle cx="40" cy="40" fill="#d946ef" r="4"></circle>
+<circle cx="24" cy="28" fill="#0ea5e9" r="3"></circle>
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="logo_gradient" x1="8" x2="40" y1="40" y2="8">
+<stop stop-color="#d946ef"></stop>
+<stop offset="1" stop-color="#a855f7"></stop>
+</linearGradient>
+</defs>
+</svg>
+</div>
+<div class="flex flex-col justify-center">
+<h1 class="font-black text-xl tracking-tight leading-none text-brand-navy dark:text-white">
+                        WASH<span class="text-primary">&amp;</span>GO
+                    </h1>
+<p class="text-[10px] text-secondary font-bold uppercase tracking-[0.2em] leading-tight">
+                        LAVERIE
+                    </p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+<div class="mb-6 px-1">
+<button class="w-full flex items-center justify-between bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 p-2.5 rounded-xl group hover:border-primary/50 transition-all shadow-sm">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-icons-round text-lg">calendar_month</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Période</span>
+<span class="text-xs font-semibold text-gray-900 dark:text-white truncate">Décembre 2025</span>
+</div>
+</div>
+<span class="material-icons-round text-gray-400 group-hover:text-primary transition-colors text-lg">expand_more</span>
+</button>
+</div>
+<p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Menu Principal</p>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl transition-all group" href="#">
+<span class="material-icons-round text-xl">dashboard</span>
+<span class="font-medium">Tableau de bord</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-icons-round text-xl group-hover:text-primary transition-colors">credit_card</span>
+<span class="font-medium">Gestion des Crédits</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-icons-round text-xl group-hover:text-primary transition-colors">local_laundry_service</span>
+<span class="font-medium">Parc Machines</span>
+<span class="ml-auto bg-red-500/10 text-red-500 text-xs font-bold px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-icons-round text-xl group-hover:text-primary transition-colors">history</span>
+<span class="font-medium">Historique &amp; Logs</span>
+</a>
+<p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mt-8 mb-2">Système</p>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-icons-round text-xl group-hover:text-primary transition-colors">settings</span>
+<span class="font-medium">Paramètres</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800/50 hover:text-gray-900 dark:hover:text-white rounded-xl transition-all group" href="#">
+<span class="material-icons-round text-xl group-hover:text-primary transition-colors">sync</span>
+<span class="font-medium">Synchronisation</span>
+</a>
+</nav>
+<div class="p-4 border-t border-gray-200 dark:border-gray-800">
+<div class="flex items-center gap-3 px-4 py-3 bg-gray-100 dark:bg-gray-800/50 rounded-xl">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white text-xs font-bold">AD</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-gray-900 dark:text-white truncate">Administrateur (Denis)</p>
+<p class="text-xs text-gray-500 truncate">Admin Principal</p>
+</div>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-icons-round text-lg">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen relative overflow-hidden">
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-[600px] h-[600px] rounded-full border-[60px] border-primary/20 dark:border-primary/10 blur-3xl pointer-events-none z-0"></div>
+<div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/4 w-[400px] h-[400px] rounded-full bg-secondary/5 dark:bg-secondary/10 blur-3xl pointer-events-none z-0"></div>
+<header class="h-20 flex items-center justify-between px-8 bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 z-10 sticky top-0">
+<h2 class="text-2xl font-semibold text-gray-800 dark:text-white">Vue d'ensemble</h2>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block group">
+<span class="material-icons-round absolute left-3 top-2.5 text-gray-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="bg-gray-100 dark:bg-black/20 border-none rounded-xl pl-10 pr-4 py-2 w-64 text-sm focus:ring-2 focus:ring-primary text-gray-700 dark:text-gray-200 placeholder-gray-400 transition-all" placeholder="Rechercher une transaction..." type="text"/>
+</div>
+<button class="relative p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-surface-light dark:border-surface-dark"></span>
+</button>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-green-500/10 text-green-600 dark:text-green-400 rounded-full text-xs font-medium border border-green-500/20">
+<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    Système Opérationnel
+                </div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 relative z-10 scroll-smooth">
+<div class="max-w-7xl mx-auto space-y-8">
+<div class="flex justify-between items-end mb-2">
+<div>
+<h3 class="text-3xl font-bold text-primary dark:text-primary">Bonjour, Administrateur (Denis)</h3>
+<p class="text-lg font-medium mt-1 flex items-center gap-2 text-white">
+<span class="text-secondary dark:text-fuchsia-400 font-semibold">Mois d'activité :</span> <span class="text-primary font-bold">Décembre 2025</span>
+</p>
+<p class="text-gray-500 dark:text-gray-400 mt-1 text-sm">Voici le rapport d'activité en temps réel pour l'année 2025-2026.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-secondary/10 border border-secondary text-secondary rounded-lg text-sm font-semibold hover:bg-secondary hover:text-white transition-all shadow-[0_0_15px_rgba(217,70,239,0.25)] group backdrop-blur-sm">
+<span class="material-icons-round text-base text-secondary group-hover:text-white transition-colors">file_download</span> Exporter
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg text-sm font-medium transition-colors shadow-lg shadow-primary/25">
+<span class="material-icons-round text-base">add</span> Nouvelle Opération
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative">
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Crédits Distribués</p>
+<h4 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">24,500 €</h4>
+</div>
+<span class="p-2 bg-primary/10 text-primary rounded-lg material-icons-round">account_balance_wallet</span>
+</div>
+<div class="flex items-center text-sm">
+<span class="text-green-500 font-medium flex items-center mr-2">
+<span class="material-icons-round text-base">trending_up</span> +12%
+                            </span>
+<span class="text-gray-400">vs mois dernier</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-secondary/10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative">
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Machines Actives</p>
+<h4 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">142/150</h4>
+</div>
+<span class="p-2 bg-secondary/10 text-secondary rounded-lg material-icons-round">local_laundry_service</span>
+</div>
+<div class="flex items-center text-sm">
+<span class="text-red-500 font-medium flex items-center mr-2">
+<span class="material-icons-round text-base">error_outline</span> 8 H.S.
+                            </span>
+<span class="text-gray-400">Maintenance requise</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-accent-blue/10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative">
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Utilisateurs Actifs</p>
+<h4 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">1,284</h4>
+</div>
+<span class="p-2 bg-accent-blue/10 text-accent-blue rounded-lg material-icons-round">group</span>
+</div>
+<div class="flex items-center text-sm">
+<span class="text-green-500 font-medium flex items-center mr-2">
+<span class="material-icons-round text-base">trending_up</span> +5.2%
+                            </span>
+<span class="text-gray-400">Nouveaux clients</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 relative overflow-hidden group">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-purple-500/10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative">
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Taux de Synchro</p>
+<h4 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">99.8%</h4>
+</div>
+<span class="p-2 bg-purple-500/10 text-purple-500 rounded-lg material-icons-round">cloud_sync</span>
+</div>
+<div class="flex items-center text-sm">
+<span class="text-gray-400">Dernière synchro: </span>
+<span class="text-gray-300 font-medium ml-1">Il y a 2 min</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-surface-light dark:bg-surface-dark p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-semibold text-lg text-gray-900 dark:text-white">Flux des Transactions</h3>
+<select class="bg-gray-100 dark:bg-black/20 border-none text-xs rounded-lg px-3 py-1.5 text-gray-600 dark:text-gray-300 focus:ring-1 focus:ring-primary">
+<option>Cette semaine</option>
+<option>Ce mois</option>
+<option>Cette année</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-2">
+<div class="w-full h-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-primary/20 dark:bg-primary/20 group-hover:bg-primary/40 rounded-t-lg h-[40%] transition-all duration-300 relative">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark border border-gray-700 text-white text-[10px] py-1 px-2 rounded shadow-lg transition-opacity pointer-events-none whitespace-nowrap z-10">
+                Lun: 420 €
+             </div>
+</div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">Lun</span>
+</div>
+<div class="w-full h-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-primary/20 dark:bg-primary/20 group-hover:bg-primary/40 rounded-t-lg h-[55%] transition-all duration-300 relative">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark border border-gray-700 text-white text-[10px] py-1 px-2 rounded shadow-lg transition-opacity pointer-events-none whitespace-nowrap z-10">
+                Mar: 580 €
+             </div>
+</div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">Mar</span>
+</div>
+<div class="w-full h-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-primary/20 dark:bg-primary/20 group-hover:bg-primary/40 rounded-t-lg h-[45%] transition-all duration-300 relative">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark border border-gray-700 text-white text-[10px] py-1 px-2 rounded shadow-lg transition-opacity pointer-events-none whitespace-nowrap z-10">
+                Mer: 490 €
+             </div>
+</div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">Mer</span>
+</div>
+<div class="w-full h-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-primary/20 dark:bg-primary/20 group-hover:bg-primary/40 rounded-t-lg h-[65%] transition-all duration-300 relative">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark border border-gray-700 text-white text-[10px] py-1 px-2 rounded shadow-lg transition-opacity pointer-events-none whitespace-nowrap z-10">
+                Jeu: 670 €
+             </div>
+</div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">Jeu</span>
+</div>
+<div class="w-full h-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-primary/20 dark:bg-primary/20 group-hover:bg-primary/40 rounded-t-lg h-[75%] transition-all duration-300 relative">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark border border-gray-700 text-white text-[10px] py-1 px-2 rounded shadow-lg transition-opacity pointer-events-none whitespace-nowrap z-10">
+                Ven: 850 €
+             </div>
+</div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">Ven</span>
+</div>
+<div class="w-full h-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-gradient-to-t from-primary/50 to-primary group-hover:from-primary group-hover:to-secondary rounded-t-lg h-[95%] transition-all duration-300 relative shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark border border-gray-700 text-white text-[10px] py-1 px-2 rounded shadow-lg transition-opacity pointer-events-none whitespace-nowrap z-10 font-bold">
+                Sam: 1450 €
+             </div>
+</div>
+<span class="text-sm font-bold text-primary">Sam</span>
+</div>
+<div class="w-full h-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-gradient-to-t from-secondary/50 to-secondary group-hover:from-secondary group-hover:to-primary rounded-t-lg h-[85%] transition-all duration-300 relative shadow-[0_0_20px_rgba(217,70,239,0.3)]">
+<div class="opacity-0 group-hover:opacity-100 absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-dark border border-gray-700 text-white text-[10px] py-1 px-2 rounded shadow-lg transition-opacity pointer-events-none whitespace-nowrap z-10 font-bold">
+                Dim: 1250 €
+             </div>
+</div>
+<span class="text-sm font-bold text-secondary">Dim</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col">
+<h3 class="font-semibold text-lg text-gray-900 dark:text-white mb-4">Alertes Récentes</h3>
+<div class="flex-1 space-y-4">
+<div class="flex gap-3 p-3 rounded-xl bg-red-500/5 border border-red-500/10 hover:bg-red-500/10 transition-colors cursor-pointer">
+<div class="mt-1">
+<span class="w-2 h-2 bg-red-500 rounded-full block shadow-[0_0_8px_rgba(239,68,68,0.6)]"></span>
+</div>
+<div>
+<h5 class="text-sm font-medium text-gray-900 dark:text-white">Panne Laverie Nord</h5>
+<p class="text-xs text-gray-500 mt-1">Machine #42 ne répond plus au ping.</p>
+<span class="text-[10px] text-gray-400 mt-2 block">Il y a 10 min</span>
+</div>
+</div>
+<div class="flex gap-3 p-3 rounded-xl bg-yellow-500/5 border border-yellow-500/10 hover:bg-yellow-500/10 transition-colors cursor-pointer">
+<div class="mt-1">
+<span class="w-2 h-2 bg-yellow-500 rounded-full block"></span>
+</div>
+<div>
+<h5 class="text-sm font-medium text-gray-900 dark:text-white">Seuil Crédit Bas</h5>
+<p class="text-xs text-gray-500 mt-1">Compte Partenaire XYZ à 10%.</p>
+<span class="text-[10px] text-gray-400 mt-2 block">Il y a 45 min</span>
+</div>
+</div>
+<div class="flex gap-3 p-3 rounded-xl bg-blue-500/5 border border-blue-500/10 hover:bg-blue-500/10 transition-colors cursor-pointer">
+<div class="mt-1">
+<span class="w-2 h-2 bg-blue-500 rounded-full block"></span>
+</div>
+<div>
+<h5 class="text-sm font-medium text-gray-900 dark:text-white">Mise à jour Système</h5>
+<p class="text-xs text-gray-500 mt-1">Patch de sécurité V2.4 déployé.</p>
+<span class="text-[10px] text-gray-400 mt-2 block">Il y a 2h</span>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-2 text-xs font-medium text-gray-500 hover:text-primary transition-colors border-t border-gray-200 dark:border-gray-800">
+                            Voir toutes les alertes
+                        </button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center">
+<h3 class="font-semibold text-lg text-gray-900 dark:text-white">Dernières Opérations</h3>
+<button class="text-sm text-primary hover:text-primary-dark font-medium">Tout voir</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-5 dark:bg-black/20 text-xs text-gray-500 uppercase tracking-wider">
+<th class="px-6 py-4 font-medium">ID Transaction</th>
+<th class="px-6 py-4 font-medium">Utilisateur</th>
+<th class="px-6 py-4 font-medium">Machine</th>
+<th class="px-6 py-4 font-medium">Date</th>
+<th class="px-6 py-4 font-medium">Statut</th>
+<th class="px-6 py-4 font-medium text-right">Montant</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-800 text-sm">
+<tr class="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#TRX-9821</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-300">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-[10px]">JD</div>
+                                            Jean Dupont
+                                        </div>
+</td>
+<td class="px-6 py-4 text-gray-500">Lave-linge A12</td>
+<td class="px-6 py-4 text-gray-500">24 Oct, 14:30</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Complété
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-medium text-gray-900 dark:text-white">4.50 €</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#TRX-9820</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-300">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-[10px]">ML</div>
+                                            Marie Leroy
+                                        </div>
+</td>
+<td class="px-6 py-4 text-gray-500">Sèche-linge B04</td>
+<td class="px-6 py-4 text-gray-500">24 Oct, 14:15</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-600 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Complété
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-medium text-gray-900 dark:text-white">3.00 €</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#TRX-9819</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-300">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-[10px]">SP</div>
+                                            Sophie Pierre
+                                        </div>
+</td>
+<td class="px-6 py-4 text-gray-500">Distributeur D01</td>
+<td class="px-6 py-4 text-gray-500">24 Oct, 13:55</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-600 dark:text-yellow-400">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span> En attente
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-medium text-gray-900 dark:text-white">12.00 €</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white">#TRX-9818</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-300">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-[10px]">KB</div>
+                                            Karim Benali
+                                        </div>
+</td>
+<td class="px-6 py-4 text-gray-500">Lave-linge A02</td>
+<td class="px-6 py-4 text-gray-500">24 Oct, 13:40</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/10 text-red-600 dark:text-red-400">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Échec
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-medium text-gray-900 dark:text-white">0.00 €</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<footer class="mt-12 text-center text-xs text-gray-500 pb-4">
+<p>© 2025-2026 Digital Campus Project. Dashboard designed by Administrateur (Denis).</p>
+</footer>
+</div>
+</main>
+<button class="fixed bottom-6 right-6 p-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-white rounded-full shadow-lg hover:scale-110 transition-transform z-50 border border-gray-200 dark:border-gray-700" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-round block dark:hidden">dark_mode</span>
+<span class="material-icons-round hidden dark:block">light_mode</span>
+</button>
+
+</body></html>
